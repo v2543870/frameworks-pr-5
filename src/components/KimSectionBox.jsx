@@ -1,8 +1,6 @@
-// Універсальна обгортка. Вміст між тегами <KimSectionBox>...</KimSectionBox>
-// потрапляє в зарезервований пропс children.
 export default function KimSectionBox({
   boxTitle,
-  accentColor = '#2563eb', // колір лівої рамки за замовчуванням
+  accentColor = '#2563eb', 
   studentInfo,
   children,
 }) {
@@ -23,8 +21,6 @@ export default function KimSectionBox({
         {studentInfo}
       </small>
       <h2 style={{ marginTop: 0 }}>{boxTitle}</h2>
-      {/* Якщо видалити {children}, рамка й заголовок залишаться, а всі
-          вкладені картки зникнуть з екрана. */}
       {children}
     </section>
   );
