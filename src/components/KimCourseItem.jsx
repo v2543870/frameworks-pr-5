@@ -1,16 +1,4 @@
-// ЗАВДАННЯ 1: виправлена версія компонента з аудиту коду.
-
-// ПОМИЛКА 1: у зламаному коді було function CourseItem(title, hours, topics).
-// React передає в компонент ОДИН об'єкт props, а не окремі аргументи. Тож
-// title містив увесь об'єкт, а hours і topics були undefined. Фігурні дужки
-// розбирають (деструктурують) цей об'єкт на окремі змінні.
-// ПОМИЛКА 4: topics = [] — значення за замовчуванням. Якщо атрибут topics
-// не передали (як у "Філософії"), буде порожній масив, і .map() не впаде.
 export default function KimCourseItem({ title, hours, topics = [] }) {
-  // ПОМИЛКА 3: props доступні лише для читання, змінювати їх не можна
-  // (hours = hours + 10 — це мутація). Результат кладемо в нову змінну.
-  // ПОМИЛКА 2: у батьківському компоненті треба передавати hours={40}, тобто
-  // число. Для hours="40" вираз "40" + 10 склеює рядки і дає "4010", а не 50.
   const totalHours = hours + 10;
 
   return (
@@ -18,8 +6,6 @@ export default function KimCourseItem({ title, hours, topics = [] }) {
       <h3>{title}</h3>
       <p>Всього годин: {totalHours}</p>
       <ul>
-        {/* ПОМИЛКА 5: у <li> не було key. React використовує key, щоб
-            відрізняти елементи списку між рендерами. */}
         {topics.map((t) => (
           <li key={t}>{t}</li>
         ))}
@@ -28,6 +14,3 @@ export default function KimCourseItem({ title, hours, topics = [] }) {
   );
 }
 
-// Правильні виклики в App.jsx:
-// <KimCourseItem title="Вебтехнології" hours={40} topics={['HTML', 'CSS']} />
-// <KimCourseItem title="Філософія" hours={20} />
