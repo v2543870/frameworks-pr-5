@@ -1,16 +1,16 @@
-const N = 8; // мій номер у списку групи
+const N = 8; 
 
 export default function KimSubjectCard({
   subjectName,
   lecturer,
   credits,
   currentScore,
-  room = 'Дистанційно (Zoom)', // значення за замовчуванням
-  topics = [],                // значення за замовчуванням
+  room = 'Дистанційно (Zoom)',
+  topics = [],                
 }) {
-  // Нові змінні рахуємо всередині, пропси не змінюємо.
+
   const totalHours = credits * 30;
-  const threshold = 70 + N; // 78
+  const threshold = 70 + N; 
   const isHighRating = currentScore >= threshold;
 
   return (
@@ -42,7 +42,6 @@ export default function KimSubjectCard({
         ))}
       </ul>
 
-      {/* Некероване поле для експерименту з key */}
       <input type="text" placeholder="Моя нотатка до предмета..." />
     </article>
   );
